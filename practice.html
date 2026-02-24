@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Explainable AI in Healthcare</title>
+   <style>
+/* ===== Page Background ===== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+/* ===== Title ===== */
+h2 {
+    color: white;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* ===== Glass Card ===== */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    width: 420px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* ===== Inputs ===== */
+input, select {
+    width: 95%;
+    padding: 10px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Focus glow */
+input:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102,126,234,0.5);
+}
+
+/* ===== Button ===== */
+button {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Button hover */
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,123,255,0.4);
+}
+
+/* ===== Result Box ===== */
+.result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f1f5ff;
+}
+
+/* ===== Explanation ===== */
+.explanation {
+    text-align: left;
+    margin-top: 15px;
+    background: #f9fafc;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== Progress Bar (optional future use) ===== */
+.progress {
+    height: 10px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6a6a, #ff0000);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+</style>
+</head>
+<body>
+
+<h2>Explainable AI - Cancer Prediction</h2>
+
+<div class="container">
+
+    <input type="number" id="tumor" placeholder="Tumor Size (cm)">
+    
+    <select id="cell">
+        <option value="regular">Regular Cell Structure</option>
+        <option value="irregular">Irregular Cell Structure</option>
+    </select>
+
+    <select id="history">
+        <option value="no">No Family History</option>
+        <option value="yes">Family History Present</option>
+    </select>
+
+    <button onclick="predict()">Predict</button>
+
+    <div class="result" id="result"></div>
+    <div class="explanation" id="explanation"></div>
+
+</div>
+
+<script>
+function predict() {
+    let tumor = parseFloat(document.getElementById("tumor").value);
+    let cell = document.getElementById("cell").value;
+    let history = document.getElementById("history").value;
+
+    let probability = 0;
+
+    if (tumor > 3) probability += 0.45;
+    if (cell === "irregular") probability += 0.32;
+    if (history === "yes") probability += 0.15;
+
+    probability = Math.min(probability, 0.92);
+
+    document.getElementById("result").innerHTML =
+        "Cancer Probability: " + (probability * 100).toFixed(0) + "%";
+
+    document.getElementById("explanation").innerHTML =
+        "<h4>Explanation:</h4>" +
+        "Tumor Contribution: " + (tumor > 3 ? "+45%" : "0%") + "<br>" +
+        "Cell Structure Contribution: " + (cell === "irregular" ? "+32%" : "0%") + "<br>" +
+        "Family History Contribution: " + (history === "yes" ? "+15%" : "0%");
+}
+</script>
+
+</body>
+</html>
